@@ -1,0 +1,285 @@
+import { motion } from 'framer-motion';
+import Slides, { type SlideData } from './components/Slides';
+import '../public/css/App.css';
+
+function App() {
+  const slides: SlideData[] = [
+    {
+      id: 1,
+      bgColor: '#b74068ff',
+      introTexts: ['Get ready...', 'Here we go🤩!'],
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            Welcome to Youssef and Jana's Year wrap
+          </motion.h1>
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.5, type: 'spring' }}
+            style={{ fontSize: '5rem', marginTop: '20px' }}
+          >
+            <img 
+              src='../public/imgs/IMG_5666.jpeg' 
+              style={{ 
+                width: '200px', 
+                height: '300px', 
+                objectFit: 'cover',
+                borderRadius: '8px'
+              }}
+            />
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            transition={{ delay: 0.8 }}
+            style={{ marginTop: '20px' }}
+          >
+            Tap right to continue
+          </motion.p>
+        </div>
+      )
+    },
+    
+    {
+      id: 2,
+      bgColor: '#0099FF',
+      introTexts: ['This year was amazing...', 'So many moments!'],
+      content: (<div className="slide-container">
+          <motion.h2
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+            Lets begin with some stats🤓
+          </motion.h2>
+        </div>
+      )
+    },
+    {
+      id: 3,
+      bgColor: '#1c5a16ff',
+      introTexts: ['ٌقولتيلي بحبك'],
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+          🥰٥٠ مرة
+          </motion.h1>
+        </div>
+      )
+    },
+    {
+      id: 4,
+      bgColor: '#74083eff',
+      introTexts: ['خرجنا سوا'],
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+          😱١٢ مرة بحالهم
+          </motion.h1>
+        </div>
+      )
+    },
+    {
+      id: 5,
+      bgColor: '#74083eff',
+      introTexts: ['بس من ال 12 دول كان فيه خمسة هما السبيشال',],
+      content: (
+        <div className="slide-container">
+          <motion.h2
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+            أحلى خمس خروجات
+          </motion.h2>
+          <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
+            {[
+              { text: 'Graduation', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'Travel', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'}
+            ].map((item, i) => (
+              <motion.li
+                key={item.text}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + i * 0.2 }}
+                style={{ 
+                  fontSize: '1.5rem', 
+                  margin: '20px 0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '15px'
+                }}
+              >
+                <span style={{ fontWeight: 'bold', minWidth: '30px' }}>{i + 1})</span>
+                <img 
+                  src={item.image} 
+                  alt={item.text}
+                  style={{ 
+                    width: '100px', 
+                    height: '100px', 
+                    objectFit: 'cover',
+                    borderRadius: '8px'
+                  }} 
+                />
+                <span>{item.text}</span>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      )
+    },
+    {
+      id: 6,
+      bgColor: '#74083eff',
+      introTexts: ['اتصورنا كتييييير مع بعض',"اتصورنا"],
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+          📸١٠٩ صورة
+          </motion.h1>
+        </div>
+      )
+    },
+    {
+      id: 7,
+      bgColor: '#74083eff',
+      introTexts: ['بس طبعا كان في صور هي الفيفوريت🤩',],
+      content: (
+        <div className="slide-container">
+          <motion.h2
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+            أحلى خمس صور
+          </motion.h2>
+          <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
+            {[
+              { text: 'Graduation', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'Travel', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'}
+            ].map((item, i) => (
+              <motion.li
+                key={item.text}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + i * 0.2 }}
+                style={{ 
+                  fontSize: '1.5rem', 
+                  margin: '20px 0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '15px'
+                }}
+              >
+                <span style={{ fontWeight: 'bold', minWidth: '30px' }}>{i + 1})</span>
+                <img 
+                  src={item.image} 
+                  alt={item.text}
+                  style={{ 
+                    width: '100px', 
+                    height: '100px', 
+                    objectFit: 'cover',
+                    borderRadius: '8px'
+                  }} 
+                />
+                <span>{item.text}</span>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      )
+    },
+    {
+      id: 8,
+      bgColor: '#74083eff',
+      introTexts: ['طبعا احنا هارين بعض كلام حلو مش محتاج اقول',"خلينا نركز على الدلع","بندلع بعض كتير زي يا قلبي, حبي, حياتي","بس اكتر واحد كان"],
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+          🤭يا روحي
+          و مره منهم كانت في فويس مش ناسيه
+          </motion.h1>
+        </div>
+      )
+    },
+    {
+      id: 9,
+      bgColor: '#74083eff',
+      introTexts: ['كانت سنه طويييلة',"و فيها هايلايتس كتييير","بس التوب كانوا"],
+      content: (
+        <div className="slide-container">
+          <motion.h2
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+            This Years Top Highlights
+          </motion.h2>
+          <motion.ul style={{ marginTop: '20px', listStyle: 'none', padding: 0, textAlign: 'left' }}>
+            {[
+              { text: 'Graduation', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'Travel', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'}
+            ].map((item, i) => (
+              <motion.li
+                key={item.text}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + i * 0.2 }}
+                style={{ 
+                  fontSize: '2rem', 
+                  margin: '20px 0',
+                  fontWeight: 600
+                }}
+              >
+                <span style={{ marginRight: '8px' }}>{i + 1})</span>
+                {item.text}
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      )
+    },
+    {
+      id: 10,
+      bgColor: '#FFAA00',
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            animate={{ rotate: [0, 10, -10, 0] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+          >
+            Thank You!
+          </motion.h1>
+        </div>
+      )
+    }
+  ];
+
+  return (
+    <Slides slides={slides} />
+  );
+}
+
+export default App
