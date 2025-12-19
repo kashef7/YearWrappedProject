@@ -24,7 +24,7 @@ function App() {
             style={{ fontSize: '5rem', marginTop: '20px' }}
           >
             <img 
-              src='../public/imgs/IMG_5666.jpeg' 
+              src='/imgs/IMG_5666.jpeg' 
               style={{ 
                 width: '200px', 
                 height: '300px', 
@@ -103,11 +103,11 @@ function App() {
           </motion.h2>
           <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
             {[
-              { text: 'Graduation', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'Travel', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'}
+              { text: 'Graduation', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'Travel', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'}
             ].map((item, i) => (
               <motion.li
                 key={item.text}
@@ -169,11 +169,11 @@ function App() {
           </motion.h2>
           <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
             {[
-              { text: 'Graduation', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'Travel', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'}
+              { text: 'Graduation', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'Travel', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'}
             ].map((item, i) => (
               <motion.li
                 key={item.text}
@@ -236,11 +236,11 @@ function App() {
           </motion.h2>
           <motion.ul style={{ marginTop: '20px', listStyle: 'none', padding: 0, textAlign: 'left' }}>
             {[
-              { text: 'Graduation', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'Travel', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '../public/imgs/IMG_5666.jpeg'}
+              { text: 'Graduation', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'Travel', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
+              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'}
             ].map((item, i) => (
               <motion.li
                 key={item.text}
