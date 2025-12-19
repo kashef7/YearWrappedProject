@@ -38,8 +38,14 @@ export default function QuizSlide({
     () => options.find(option => option.id === selectedOptionId) ?? null,
     [options, selectedOptionId]
   );
-  const correctOption = useMemo(() => options.find(option => option.isCorrect) ?? null, [options]);
-  const resultStatus: ResultStatus | null = selectedOption ? (selectedOption.isCorrect ? 'correct' : 'incorrect') : null;
+
+  const correctOption = useMemo(
+    () => options.find(option => option.isCorrect) ?? null,
+    [options]
+  );
+
+  const resultStatus: ResultStatus | null =
+    selectedOption ? (selectedOption.isCorrect ? 'correct' : 'incorrect') : null;
 
   useEffect(() => {
     if (stage !== 'drumroll') {
@@ -57,17 +63,13 @@ export default function QuizSlide({
   }, [stage]);
 
   const handleOptionSelect = (optionId: string) => {
-    if (stage !== 'question' || selectedOptionId) {
-      return;
-    }
+    if (stage !== 'question' || selectedOptionId) return;
     setSelectedOptionId(optionId);
     setStage('drumroll');
   };
 
   const preventNavigation = (event: React.MouseEvent) => {
-    if (stage !== 'reveal') {
-      event.stopPropagation();
-    }
+    if (stage !== 'reveal') event.stopPropagation();
   };
 
   return (
@@ -93,9 +95,9 @@ export default function QuizSlide({
             exit={{ opacity: 0, y: -30 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{
+              width: '100%',
               display: 'flex',
               flexDirection: 'column',
-              width: '100%',
               gap: '2rem'
             }}
           >
@@ -112,10 +114,12 @@ export default function QuizSlide({
               {question}
             </motion.h2>
 
+            {/* ✅ GRID FIX */}
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gridTemplateColumns: 'repeat(2, 1fr)',
+                gridAutoRows: '1fr',
                 gap: '1rem'
               }}
             >
@@ -148,8 +152,7 @@ export default function QuizSlide({
             }}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: [1, 1.08, 1], rotate: [0, 1.5, -1.5, 0] }}
+              animate={{ scale: [1, 1.08, 1] }}
               transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
               style={{
                 fontSize: '2.5rem',
@@ -163,14 +166,12 @@ export default function QuizSlide({
             </motion.div>
 
             <AnimatePresence>
-              {showResultPopup && resultStatus ? (
+              {showResultPopup && resultStatus && (
                 <ResultPopup
-                  key="result-popup"
                   status={resultStatus}
                   message={resultStatus === 'correct' ? 'Correct' : 'Incorrect'}
-                  details={selectedOption?.content.kind === 'text' ? selectedOption.content.value : undefined}
                 />
-              ) : null}
+              )}
             </AnimatePresence>
           </motion.div>
         )}
@@ -181,13 +182,8 @@ export default function QuizSlide({
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            style={{
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.5rem'
-            }}
+            transition={{ duration: 0.6 }}
+            style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
           >
             <motion.h2
               layout
@@ -204,38 +200,31 @@ export default function QuizSlide({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gridTemplateColumns: 'repeat(2, 1fr)',
+                gridAutoRows: '1fr',
                 gap: '1rem'
               }}
             >
-              {options.map(option => {
-                const isCorrectOption = option.id === correctOption.id;
-                return (
-                  <OptionCard
-                    key={option.id}
-                    option={option}
-                    accentColor={accentColor}
-                    disabled
-                    highlight={isCorrectOption ? 'correct' : 'default'}
-                  />
-                );
-              })}
+              {options.map(option => (
+                <OptionCard
+                  key={option.id}
+                  option={option}
+                  accentColor={accentColor}
+                  disabled
+                  highlight={option.id === correctOption.id ? 'correct' : 'default'}
+                />
+              ))}
             </div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              style={{ textAlign: 'center', fontSize: '1rem', color: 'rgba(255,255,255,0.8)' }}
-            >
-              Tap right to keep unwrapping the story.
-            </motion.p>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
   );
 }
+
+/* ======================================================= */
+/* =================== OPTION CARD ======================= */
+/* ======================================================= */
 
 interface OptionCardProps {
   option: QuizOption;
@@ -245,82 +234,58 @@ interface OptionCardProps {
   onSelect?: (id: string) => void;
 }
 
-function OptionCard({ option, accentColor, disabled = false, highlight = 'default', onSelect }: OptionCardProps) {
+function OptionCard({
+  option,
+  accentColor,
+  disabled = false,
+  highlight = 'default',
+  onSelect
+}: OptionCardProps) {
   const isDisabled = disabled || !onSelect;
-  const isImageOption = option.content.kind === 'image';
-  const handleClick = (event: React.MouseEvent) => {
-    event.stopPropagation();
-    if (isDisabled) return;
-    onSelect?.(option.id);
-  };
 
   const borderColor = highlight === 'correct' ? accentColor : 'rgba(255,255,255,0.35)';
   const glow = highlight === 'correct' ? `0 0 25px ${accentColor}` : 'none';
-  const optionFontSize = isImageOption ? '0.95rem' : '0.9rem';
-  // for image options we remove padding and let the image fill the card
-  const optionPadding = isImageOption ? '0' : '1rem';
-  const optionMinHeight = isImageOption ? '140px' : '105px';
+
+  const handleClick = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    if (!isDisabled) onSelect?.(option.id);
+  };
 
   return (
     <motion.button
       type="button"
       onClick={handleClick}
       disabled={isDisabled}
-      whileHover={isDisabled ? undefined : { y: -6, scale: 1.02 }}
-      whileTap={isDisabled ? undefined : { scale: 0.98 }}
+      whileHover={!isDisabled ? { y: -6, scale: 1.02 } : undefined}
+      whileTap={!isDisabled ? { scale: 0.98 } : undefined}
       style={{
         border: `2px solid ${borderColor}`,
         boxShadow: glow,
         borderRadius: '1.25rem',
         background: 'rgba(0,0,0,0.25)',
-        padding: optionPadding,
-        minHeight: optionMinHeight,
-        maxHeight: isImageOption ? '220px' : undefined,
+        aspectRatio: '1 / 1', // ✅ KEY FIX
         display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'stretch', // stretch so inner wrapper fills width
+        alignItems: 'center',
         justifyContent: 'center',
-        color: '#fff',
-        fontSize: optionFontSize,
-        fontWeight: 600,
-        textAlign: 'center',
-        cursor: isDisabled ? 'default' : 'pointer',
-        transition: 'background 0.3s ease, border-color 0.3s ease',
-        backdropFilter: 'blur(4px)',
-        overflow: 'hidden' // keep rounded corners
+        padding: option.content.kind === 'text' ? '1rem' : '0',
+        overflow: 'hidden',
+        cursor: isDisabled ? 'default' : 'pointer'
       }}
     >
       {option.content.kind === 'text' ? (
-        <span style={{ display: 'block', lineHeight: 1.3 }}>{option.content.value}</span>
+        <span style={{ fontWeight: 600, lineHeight: 1.3 }}>{option.content.value}</span>
       ) : (
-        // wrapper ensures proper centering / clipping / rounded corners
-        <div
+        <img
+          src={option.content.src}
+          alt={option.content.alt}
           style={{
             width: '100%',
             height: '100%',
-            minHeight: optionMinHeight,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            overflow: 'hidden',
-            borderRadius: '0.9rem' // slightly smaller so border stays visible
+            objectFit: 'cover',
+            objectPosition: 'center',
+            display: 'block'
           }}
-        >
-          <img
-            src={option.content.src}
-            alt={option.content.alt}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center',
-              display: 'block',
-              // ensure the image covers the box on narrow/aspect changes
-              minWidth: '100%',
-              minHeight: '100%'
-            }}
-          />
-        </div>
+        />
       )}
     </motion.button>
   );
