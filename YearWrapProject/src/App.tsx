@@ -12,6 +12,29 @@ function App() {
     { id: 'love', content: { kind: 'text', value: 'حبي' }, isCorrect: false }
   ];
 
+  const memoryGuessQuizOptions: QuizOption[] = [
+    {
+      id: 'concert-glow',
+      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Concert lights memory' },
+      isCorrect: false
+    },
+    {
+      id: 'sunset-giggles',
+      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Sunset giggles' },
+      isCorrect: true
+    },
+    {
+      id: 'coffee-date',
+      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Coffee date selfie' },
+      isCorrect: false
+    },
+    {
+      id: 'grad-steps',
+      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Graduation steps pose' },
+      isCorrect: false
+    }
+  ];
+
   const floatingMemories = [
     { id: 'memory-one', src: '/imgs/IMG_5666.jpeg', x: -180, y: -150, size: 140 },
     { id: 'memory-two', src: '/imgs/IMG_5666.jpeg', x: 110, y: -90 },
@@ -261,6 +284,19 @@ function App() {
     },
     {
       id: 9,
+      bgColor: '#1b1230',
+      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      content: (
+        <QuizSlide
+          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          options={memoryGuessQuizOptions}
+          accentColor="#ff8ddf"
+          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+        />
+      )
+    },
+    {
+      id: 10,
       bgColor: '#74083eff',
       introTexts: ['كانت سنه طويييلة',"و فيها هايلايتس كتييير","بس التوب كانوا"],
       content: (
@@ -299,7 +335,7 @@ function App() {
       )
     },
     {
-      id: 10,
+      id: 11,
       bgColor: '#FFAA00',
       content: (
         <div className="slide-container">

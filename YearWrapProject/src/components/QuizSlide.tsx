@@ -247,16 +247,19 @@ interface OptionCardProps {
 
 function OptionCard({ option, accentColor, disabled = false, highlight = 'default', onSelect }: OptionCardProps) {
   const isDisabled = disabled || !onSelect;
+  const isImageOption = option.content.kind === 'image';
   const handleClick = (event: React.MouseEvent) => {
     event.stopPropagation();
-    if (isDisabled) {
-      return;
-    }
+    if (isDisabled) return;
     onSelect?.(option.id);
   };
 
   const borderColor = highlight === 'correct' ? accentColor : 'rgba(255,255,255,0.35)';
   const glow = highlight === 'correct' ? `0 0 25px ${accentColor}` : 'none';
+  const optionFontSize = isImageOption ? '0.95rem' : '0.9rem';
+  // for image options we remove padding and let the image fill the card
+  const optionPadding = isImageOption ? '0' : '1rem';
+  const optionMinHeight = isImageOption ? '140px' : '105px';
 
   return (
     <motion.button
@@ -270,28 +273,54 @@ function OptionCard({ option, accentColor, disabled = false, highlight = 'defaul
         boxShadow: glow,
         borderRadius: '1.25rem',
         background: 'rgba(0,0,0,0.25)',
-        padding: '1.25rem',
-        minHeight: '120px',
+        padding: optionPadding,
+        minHeight: optionMinHeight,
+        maxHeight: isImageOption ? '220px' : undefined,
         display: 'flex',
-        alignItems: 'center',
+        flexDirection: 'column',
+        alignItems: 'stretch', // stretch so inner wrapper fills width
         justifyContent: 'center',
         color: '#fff',
-        fontSize: '1.1rem',
+        fontSize: optionFontSize,
         fontWeight: 600,
         textAlign: 'center',
         cursor: isDisabled ? 'default' : 'pointer',
         transition: 'background 0.3s ease, border-color 0.3s ease',
-        backdropFilter: 'blur(4px)'
+        backdropFilter: 'blur(4px)',
+        overflow: 'hidden' // keep rounded corners
       }}
     >
       {option.content.kind === 'text' ? (
-        <span>{option.content.value}</span>
+        <span style={{ display: 'block', lineHeight: 1.3 }}>{option.content.value}</span>
       ) : (
-        <img
-          src={option.content.src}
-          alt={option.content.alt}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '1rem' }}
-        />
+        // wrapper ensures proper centering / clipping / rounded corners
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            minHeight: optionMinHeight,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'hidden',
+            borderRadius: '0.9rem' // slightly smaller so border stays visible
+          }}
+        >
+          <img
+            src={option.content.src}
+            alt={option.content.alt}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              display: 'block',
+              // ensure the image covers the box on narrow/aspect changes
+              minWidth: '100%',
+              minHeight: '100%'
+            }}
+          />
+        </div>
       )}
     </motion.button>
   );
