@@ -1,8 +1,25 @@
 import { motion } from 'framer-motion';
 import Slides, { type SlideData } from './components/Slides';
+import QuizSlide, { type QuizOption } from './components/QuizSlide';
+import FloatingMemory from './components/FloatingMemory';
 import '../public/css/App.css';
 
 function App() {
+  const sweetTalkQuizOptions: QuizOption[] = [
+    { id: 'soul', content: { kind: 'text', value: 'يا روحي' }, isCorrect: true },
+    { id: 'heart', content: { kind: 'text', value: 'يا قلبي' }, isCorrect: false },
+    { id: 'life', content: { kind: 'text', value: 'يا حياتي' }, isCorrect: false },
+    { id: 'love', content: { kind: 'text', value: 'حبي' }, isCorrect: false }
+  ];
+
+  const floatingMemories = [
+    { id: 'memory-one', src: '/imgs/IMG_5666.jpeg', x: -180, y: -150, size: 140 },
+    { id: 'memory-two', src: '/imgs/IMG_5666.jpeg', x: 110, y: -90 },
+    { id: 'memory-three', src: '/imgs/IMG_5666.jpeg', x: -20, y: 90, size: 110 },
+    { id: 'memory-four', src: '/imgs/IMG_5666.jpeg', x: 190, y: 40, size: 95 },
+    { id: 'memory-five', src: '/imgs/IMG_5666.jpeg', x: -200, y: 80 }
+  ];
+
   const slides: SlideData[] = [
     {
       id: 1,
@@ -145,13 +162,36 @@ function App() {
       bgColor: '#74083eff',
       introTexts: ['اتصورنا كتييييير مع بعض',"اتصورنا"],
       content: (
-        <div className="slide-container">
+        <div
+          className="slide-container"
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            padding: '2rem',
+            overflow: 'hidden'
+          }}
+        >
           <motion.h1
             initial={{ x: -100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.7 }}
           >
           📸١٠٩ صورة
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            style={{ marginTop: '1rem', color: 'rgba(255,255,255,0.85)' }}
+          >
+          
+          </motion.p>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+            {floatingMemories.map(memory => (
+              <FloatingMemory key={memory.id} {...memory} />
+            ))}
+          </div>
         </div>
       )
     },
@@ -208,18 +248,15 @@ function App() {
     },
     {
       id: 8,
-      bgColor: '#74083eff',
-      introTexts: ['طبعا احنا هارين بعض كلام حلو مش محتاج اقول',"خلينا نركز على الدلع","بندلع بعض كتير زي يا قلبي, حبي, حياتي","بس اكتر واحد كان"],
+      bgColor: '#2a0b39ff',
+      introTexts: ['جاهزين؟', 'جولة كويز دلع!'],
       content: (
-        <div className="slide-container">
-          <motion.h1
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-          🤭يا روحي
-          و مره منهم كانت في فويس مش ناسيه
-          </motion.h1>
-        </div>
+        <QuizSlide
+          question="اي لقب دلع استخدمناه اكتر خلال السنة؟"
+          options={sweetTalkQuizOptions}
+          accentColor="#5cffb6"
+          revealMessage="The real MVP of our sweet talk was..."
+        />
       )
     },
     {
