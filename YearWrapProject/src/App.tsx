@@ -43,6 +43,14 @@ function App() {
     { id: 'memory-five', src: '/imgs/IMG_5666.jpeg', x: -200, y: 80 }
   ];
 
+  const floatingHearts = Array.from({ length: 14 }, (_, index) => ({
+    id: `heart-${index}`,
+    left: (index * 7 + 5) % 100,
+    delay: index * 0.35,
+    duration: 4 + (index % 4) * 0.6,
+    size: 1 + (index % 5) * 0.2
+  }));
+
   const slides: SlideData[] = [
     {
       id: 1,
@@ -79,7 +87,7 @@ function App() {
             transition={{ delay: 0.8 }}
             style={{ marginTop: '20px' }}
           >
-            Tap right to continue
+            Tap right to continue and left to go back
           </motion.p>
         </div>
       )
@@ -111,11 +119,37 @@ function App() {
           >
           🥰٥٠ مرة
           </motion.h1>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+            {floatingMemories.map(memory => (
+              <FloatingMemory key={memory.id} {...memory} />
+            ))}
+          </div>
         </div>
       )
     },
     {
       id: 4,
+      bgColor: '#1c5a16ff',
+      introTexts: ['ٌوحشتنيي'],
+      content: (
+        <div className="slide-container">
+          <motion.h1
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+          >
+          ١٠ مرات❤️
+ياريت نشتغل على نفسنا السنا الجاية🫵🏼
+          </motion.h1>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+            {floatingMemories.map(memory => (
+              <FloatingMemory key={memory.id} {...memory} />
+            ))}
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 5,
       bgColor: '#74083eff',
       introTexts: ['خرجنا سوا'],
       content: (
@@ -126,11 +160,16 @@ function App() {
           >
           😱١٢ مرة بحالهم
           </motion.h1>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+            {floatingMemories.map(memory => (
+              <FloatingMemory key={memory.id} {...memory} />
+            ))}
+          </div>
         </div>
       )
     },
     {
-      id: 5,
+      id: 6,
       bgColor: '#74083eff',
       introTexts: ['بس من ال 12 دول كان فيه خمسة هما السبيشال',],
       content: (
@@ -181,7 +220,7 @@ function App() {
       )
     },
     {
-      id: 6,
+      id: 7,
       bgColor: '#74083eff',
       introTexts: ['اتصورنا كتييييير مع بعض',"اتصورنا"],
       content: (
@@ -219,7 +258,7 @@ function App() {
       )
     },
     {
-      id: 7,
+      id: 8,
       bgColor: '#74083eff',
       introTexts: ['بس طبعا كان في صور هي الفيفوريت🤩',],
       content: (
@@ -270,7 +309,7 @@ function App() {
       )
     },
     {
-      id: 8,
+      id: 9,
       bgColor: '#2a0b39ff',
       introTexts: ['جاهزين؟', 'جولة كويز دلع!'],
       content: (
@@ -283,7 +322,7 @@ function App() {
       )
     },
     {
-      id: 9,
+      id: 10,
       bgColor: '#1b1230',
       introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
       content: (
@@ -296,7 +335,46 @@ function App() {
       )
     },
     {
-      id: 10,
+      id: 11,
+      bgColor: '#1b1230',
+      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      content: (
+        <QuizSlide
+          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          options={memoryGuessQuizOptions}
+          accentColor="#ff8ddf"
+          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+        />
+      )
+    },
+    {
+      id: 12,
+      bgColor: '#1b1230',
+      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      content: (
+        <QuizSlide
+          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          options={memoryGuessQuizOptions}
+          accentColor="#ff8ddf"
+          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+        />
+      )
+    },
+    {
+      id: 13,
+      bgColor: '#1b1230',
+      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      content: (
+        <QuizSlide
+          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          options={memoryGuessQuizOptions}
+          accentColor="#ff8ddf"
+          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+        />
+      )
+    },
+    {
+      id: 14,
       bgColor: '#74083eff',
       introTexts: ['كانت سنه طويييلة',"و فيها هايلايتس كتييير","بس التوب كانوا"],
       content: (
@@ -335,7 +413,57 @@ function App() {
       )
     },
     {
-      id: 11,
+      id: 15,
+      bgColor: '#7d114f',
+      introTexts: ['مطر قلوب', 'رسالة عشوائية من القلب'],
+      content: (
+        <div
+          className="slide-container"
+          style={{ position: 'relative', overflow: 'hidden', height: '100%', paddingBottom: '4rem' }}
+        >
+          <motion.h2
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            Random love note incoming 💌
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            style={{ maxWidth: '480px', marginTop: '1rem', lineHeight: 1.5 }}
+          >
+            مفيش سبب محدد، بس حبيت افكرك انك اجمد حاجة حصلت ليا السنة دي،
+            وكل مرة بشوف ضحكتك الدنيا فعلاً بتروق.
+          </motion.p>
+          <div className="heart-rain">
+            {floatingHearts.map(heart => (
+              <motion.span
+                key={heart.id}
+                className="floating-heart"
+                initial={{ y: '-10%', opacity: 0, scale: 0.8 }}
+                animate={{ y: '200%', opacity: [0, 1, 1, 0], scale: [0.8, 1.1, 0.9] }}
+                transition={{
+                  duration: heart.duration,
+                  delay: heart.delay,
+                  repeat: Infinity,
+                  ease: 'easeInOut'
+                }}
+                style={{
+                  left: `${heart.left}%`,
+                  fontSize: `${heart.size}rem`
+                }}
+              >
+                ❤️
+              </motion.span>
+            ))}
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 16,
       bgColor: '#FFAA00',
       content: (
         <div className="slide-container">

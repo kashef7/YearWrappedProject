@@ -74,6 +74,14 @@ export default function Slides({ slides }: SlidesProps) {
     }
   };
 
+  const goToSlide = (targetIndex: number) => {
+    const safeIndex = Math.max(0, Math.min(targetIndex, slides.length - 1));
+    if (safeIndex === page) return;
+    const newDirection = safeIndex > page ? 1 : -1;
+    setPage([safeIndex, newDirection]);
+    setShowIntro(false);
+  };
+
   const handleClick = (e: React.MouseEvent) => {
     if (showIntro && introTexts.length > 0) {
       setShowIntro(false);
@@ -126,15 +134,26 @@ export default function Slides({ slides }: SlidesProps) {
           zIndex: 10 
         }}>
           {slides.map((_, idx) => (
-            <div 
-              key={idx} 
-              style={{ 
-                flex: 1, 
-                height: 2, 
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Go to slide ${idx + 1}`}
+              onClick={event => {
+                event.stopPropagation();
+                goToSlide(idx);
+              }}
+              style={{
+                flex: 1,
+                height: 6,
                 backgroundColor: idx <= slideIndex ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.3)',
-                borderRadius: 2,
-                boxShadow: '0 1px 2px rgba(0,0,0,0.2)'
-              }} 
+                borderRadius: 3,
+                boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
+                border: 'none',
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'background-color 0.3s ease',
+                opacity: idx === slideIndex ? 1 : 0.6
+              }}
             />
           ))}
         </div>

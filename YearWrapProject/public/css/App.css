@@ -23,3 +23,17 @@ h1 {
 h2 {
   font-size: 2.5em;
 }
+
+.heart-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  top: 0;
+  color: #ffb8d9;
+  filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.4));
+}
