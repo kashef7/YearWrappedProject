@@ -56,11 +56,11 @@ function App() {
     { id: 'memory-six', src: '/imgs/love3.jpeg', x: 70, y: 160, size: 105 },
     { id: 'memory-seven', src: '/imgs/love2.jpeg', x: -80, y: 180, size: 115 },
     { id: 'memory-eight', src: '/imgs/love4.jpeg', x: 200, y: 180, size: 100 },
-    { id: 'memory-nine', src: '/imgs/love1.jpeg', x: -10, y: 40, size: 125 },
+    { id: 'memory-nine', src: '/imgs/love1.jpeg', x: -10, y: 90, size: 125 },
     { id: 'memory-ten', src: '/imgs/love5.jpeg', x: -200, y: -10, size: 120 },
     { id: 'memory-eleven', src: '/imgs/love2.jpeg', x: 40, y: -220, size: 110 },
     { id: 'memory-twelve', src: '/imgs/love3.jpeg', x: 230, y: -40, size: 105 },
-    { id: 'memory-thirteen', src: '/imgs/love4.jpeg', x: -40, y: 20, size: 100 },
+    { id: 'memory-thirteen', src: '/imgs/love4.jpeg', x: -80, y: -270, size: 100 },
     { id: 'memory-fourteen', src: '/imgs/love1.jpeg', x: 120, y: 220, size: 115 }
   ];
 
@@ -73,7 +73,7 @@ function App() {
     { id: 'memory-six', src: '/imgs/wa741.jpeg', x: 100, y: 170, size: 120 },
     { id: 'memory-seven', src: '/imgs/wa742.jpeg', x: -80, y: 190, size: 100 },
     { id: 'memory-eight', src: '/imgs/wa743.jpeg', x: 210, y: 150, size: 105 },
-    { id: 'memory-nine', src: '/imgs/wa741.jpeg', x: 0, y: 30, size: 115 },
+    { id: 'memory-nine', src: '/imgs/wa741.jpeg', x: 0, y: 340, size: 115 },
     { id: 'memory-ten', src: '/imgs/wa742.jpeg', x: -230, y: -30, size: 120 },
     { id: 'memory-eleven', src: '/imgs/wa743.jpeg', x: 60, y: -220, size: 110 },
     { id: 'memory-twelve', src: '/imgs/wa741.jpeg', x: 240, y: -60, size: 105 },
@@ -102,7 +102,7 @@ function App() {
   const slides: SlideData[] = [
     {
       id: 1,
-      bgColor: 'linear-gradient(135deg, #fffafa 0%, #ffd1dc 55%, #e0f2ff 100%)',
+      bgColor: 'linear-gradient(135deg, #f8dbe6 0%, #ff95b3 55%, #9dc4ff 100%)',
       introTexts: ['Get ready...', 'Here we go🤩!'],
       content: (
         <div className="slide-container">
@@ -120,7 +120,7 @@ function App() {
             style={{ fontSize: '5rem', marginTop: '20px' }}
           >
             <img 
-              src='/imgs/Ilovemygf.jpeg' 
+              src='/imgs/baby.jpeg' 
               style={{ 
                 width: '200px', 
                 height: '300px', 
@@ -143,7 +143,7 @@ function App() {
     
     {
       id: 2,
-      bgColor: 'linear-gradient(135deg, #fff9e6 0%, #ffc0cb 55%, #f0f8ff 100%)',
+      bgColor: 'linear-gradient(135deg, #f6d6b8 0%, #ff89a5 55%, #a7c0ff 100%)',
       introTexts: ['This year was amazing...', 'So many moments!'],
       content: (<div className="slide-container">
           <motion.h2
@@ -157,7 +157,7 @@ function App() {
     },
     {
       id: 3,
-      bgColor: 'linear-gradient(135deg, #fff5f0 0%, #ffb7b2 55%, #e8fdfa 100%)',
+      bgColor: 'linear-gradient(135deg, #f6c9ba 0%, #ff7d73 55%, #7adbc9 100%)',
       introTexts: ['ٌقولتيلي بحبك'],
       content: (
         <div className="slide-container">
@@ -177,7 +177,7 @@ function App() {
     },
     {
       id: 4,
-      bgColor: 'linear-gradient(135deg, #fff0f5 0%, #ffdde1 55%, #e6e6fa 100%)',
+      bgColor: 'linear-gradient(135deg, #f3c3d8 0%, #ff7f9b 55%, #9d90ff 100%)',
       introTexts: ['ٌوحشتنيي'],
       content: (
         <div className="slide-container">
@@ -198,7 +198,7 @@ function App() {
     },
     {
       id: 5,
-      bgColor: 'linear-gradient(135deg, #fffdf0 0%, #ffe4e1 55%, #d1f2ff 100%)',
+      bgColor: 'linear-gradient(135deg, #f4cdbd 0%, #ff8475 55%, #7dc2f8 100%)',
       introTexts: ['خرجنا سوا'],
       content: (
         <div className="slide-container">
@@ -218,17 +218,27 @@ function App() {
     },
     {
       id: 6,
-      bgColor: 'linear-gradient(135deg, #fffff0 0%, #ffdab9 55%, #e0ffff 100%)',
+      bgColor: 'linear-gradient(135deg, #f1d29d 0%, #ff8a58 55%, #6fe3ff 100%)',
       introTexts: ['بس من ال 12 دول كان فيه خمسة هما السبيشال',],
       content: (
         <div className="slide-container">
           <motion.h2
             initial={{ x: -100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
+            style={{ fontSize: '1.85rem', marginBottom: '0.5rem' }}
           >
             أحلى خمس خروجات
           </motion.h2>
-          <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
+          <motion.ul
+            style={{
+              listStyle: 'none',
+              padding: 0,
+              marginTop: '10px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}
+          >
             {[
               { text: '8/12', image: '/imgs/ClayDateNormal.jpeg'},
               { text: '15/10', image: '/imgs/StandingCU.jpeg'},
@@ -242,20 +252,20 @@ function App() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + i * 0.2 }}
                 style={{ 
-                  fontSize: '1.5rem', 
-                  margin: '20px 0',
+                  fontSize: '1.15rem', 
+                  margin: 0,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '15px'
+                  gap: '12px'
                 }}
               >
-                <span style={{ fontWeight: 'bold', minWidth: '30px' }}>{i + 1}</span>
+                <span style={{ fontWeight: 'bold', minWidth: '24px' }}>{i + 1}</span>
                 <img 
                   src={item.image} 
                   alt={item.text}
                   style={{ 
-                    width: '100px', 
-                    height: '100px', 
+                    width: '80px', 
+                    height: '80px', 
                     objectFit: 'cover',
                     borderRadius: '8px'
                   }} 
@@ -269,7 +279,7 @@ function App() {
     },
     {
       id: 7,
-      bgColor: 'linear-gradient(135deg, #fef9e7 0%, #fbc2eb 55%, #a6c1ee 100%)',
+      bgColor: 'linear-gradient(135deg, #f2c88c 0%, #f674c3 55%, #5b82e0 100%)',
       introTexts: ['اتصورنا كتييييير مع بعض',"اتصورنا"],
       content: (
         <div
@@ -293,7 +303,7 @@ function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            style={{ marginTop: '1rem', color: 'rgba(255,255,255,0.85)' }}
+            style={{ marginTop: '1rem', color: 'rgba(35,25,55,0.85)' }}
           >
           
           </motion.p>
@@ -307,17 +317,27 @@ function App() {
     },
     {
       id: 8,
-      bgColor: 'linear-gradient(135deg, #fff5e6 0%, #ffecd2 55%, #e0f7fa 100%)',
+      bgColor: 'linear-gradient(135deg, #f2c596 0%, #ffa055 55%, #5ed1dd 100%)',
       introTexts: ['بس طبعا كان في صور هي الفيفوريت🤩',],
       content: (
         <div className="slide-container">
           <motion.h2
             initial={{ x: -100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
+            style={{ fontSize: '1.85rem', marginBottom: '0.5rem' }}
           >
             أحلى خمس صور
           </motion.h2>
-          <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
+          <motion.ul
+            style={{
+              listStyle: 'none',
+              padding: 0,
+              marginTop: '10px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}
+          >
             {[
               { text: '', image: '/imgs/StandingCU.jpeg'},
               { text: '', image: '/imgs/HeartASULongHair.jpeg'},
@@ -331,20 +351,20 @@ function App() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + i * 0.2 }}
                 style={{ 
-                  fontSize: '1.5rem', 
-                  margin: '20px 0',
+                  fontSize: '1.15rem', 
+                  margin: 0,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '15px'
+                  gap: '12px'
                 }}
               >
-                <span style={{ fontWeight: 'bold', minWidth: '30px' }}>{i + 1}</span>
+                <span style={{ fontWeight: 'bold', minWidth: '24px' }}>{i + 1}</span>
                 <img 
                   src={item.image} 
                   alt={item.text}
                   style={{ 
-                    width: '100px', 
-                    height: '100px', 
+                    width: '80px', 
+                    height: '80px', 
                     objectFit: 'cover',
                     borderRadius: '8px'
                   }} 
@@ -358,7 +378,7 @@ function App() {
     },
     {
       id: 9,
-      bgColor: 'linear-gradient(135deg, #fff7f0 0%, #ffd1ba 55%, #e1f5fe 100%)',
+      bgColor: 'linear-gradient(135deg, #f3c2a4 0%, #ff884f 55%, #5dbcf9 100%)',
       introTexts: ['كويز على السريع'],
       content: (
         <QuizSlide
@@ -371,7 +391,7 @@ function App() {
     },
     {
       id: 10,
-      bgColor: 'linear-gradient(135deg, #fffdfa 0%, #fef3e2 55%, #e0f2f1 100%)',
+      bgColor: 'linear-gradient(135deg, #f5cab4 0%, #ffad4a 55%, #55c4bd 100%)',
       introTexts: ["اكتر صورة بحبها🤔"],
       content: (
         <QuizSlide
@@ -384,7 +404,7 @@ function App() {
     },
     {
       id: 11,
-      bgColor: 'linear-gradient(135deg, #fff0f5 0%, #fcfcfc 55%, #e3f2fd 100%)',
+      bgColor: 'linear-gradient(135deg, #f1bad1 0%, #f2a3ce 55%, #6ba8ed 100%)',
       introTexts: ['هموتك لو معرفتيهاش ديه', 'ايه باسورد الموبايل بتاعي🤔'],
       content: (
         <QuizSlide
@@ -397,7 +417,7 @@ function App() {
     },
     {
       id: 12,
-      bgColor: 'linear-gradient(135deg, #fff9f9 0%, #ffe4b5 55%, #e1f5fe 100%)',
+      bgColor: 'linear-gradient(135deg, #f1b0b0 0%, #ff9b40 55%, #54bafb 100%)',
       introTexts: ["طبعا الجايه ديه معروفة مش محتاج اسئل"],
       content: (
         <QuizSlide
@@ -410,7 +430,7 @@ function App() {
     },
     {
       id: 14,
-      bgColor: 'linear-gradient(135deg, #fffaf0 0%, #ffc3a0 55%, #b2fefa 100%)',
+      bgColor: 'linear-gradient(135deg, #f0b48d 0%, #ff7b3c 55%, #35e0cf 100%)',
       introTexts: ['كانت سنه طويييلة','"و فيها هايلايتس كتييير','"بس التوب كانوا'],
       content: (
         <div className="slide-container" style={{ padding: '1.5rem' }}>
@@ -462,7 +482,7 @@ function App() {
     },
     {
       id: 15,
-      bgColor: 'linear-gradient(135deg, #fff9c4 0%, #ffccbc 55%, #e1f5fe 100%)',
+      bgColor: 'linear-gradient(135deg, #eec35f 0%, #ff946f 55%, #4db0f3 100%)',
       introTexts: ['This year was amazing',"filled with sad and happy moments","Bas keda keda","what made these moments special","Was YOU🫵❤️"],
       content: (
         <div
@@ -503,7 +523,7 @@ function App() {
     },
     {
       id: 16,
-      bgColor: 'linear-gradient(135deg, #fff5f5 0%, #ffdfd3 55%, #e0c3fc 100%)',
+      bgColor: 'linear-gradient(135deg, #efa6b5 0%, #ff856a 55%, #8c63f4 100%)',
       content: (
         <div className="slide-container">
           <motion.h1

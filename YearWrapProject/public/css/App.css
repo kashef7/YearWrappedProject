@@ -6,6 +6,11 @@
   text-align: center;
 }
 
+body {
+  color: #24182c;
+  background-color: #050308;
+}
+
 .slide-container {
   display: flex;
   flex-direction: column;
@@ -13,6 +18,7 @@
   justify-content: center;
   padding: 2rem;
   font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color: #24182c;
 }
 
 h1 {

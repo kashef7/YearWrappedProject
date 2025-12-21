@@ -178,7 +178,7 @@ export default function Slides({ slides }: SlidesProps) {
               flexDirection: 'column',
               justifyContent: 'center',
               alignItems: 'center',
-              color: 'white',
+              color: '#231430',
               textAlign: 'center'
             }}
           >

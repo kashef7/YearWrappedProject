@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import ResultPopup, { type ResultStatus } from './ResultPopup';
 
@@ -23,6 +23,16 @@ interface QuizSlideProps {
 
 const drumrollPopupDelay = 1400;
 const drumrollDuration = 3300;
+
+const optionGridStyle: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gridAutoRows: '1fr',
+  gap: '0.75rem',
+  width: '100%',
+  maxWidth: 280,
+  margin: '0 auto'
+};
 
 export default function QuizSlide({
   question,
@@ -98,7 +108,7 @@ export default function QuizSlide({
               width: '100%',
               display: 'flex',
               flexDirection: 'column',
-              gap: '2rem'
+              gap: '1.5rem'
             }}
           >
             <motion.h2
@@ -115,14 +125,7 @@ export default function QuizSlide({
             </motion.h2>
 
             {/* ✅ GRID FIX */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, 1fr)',
-                gridAutoRows: '1fr',
-                gap: '1rem'
-              }}
-            >
+            <div style={optionGridStyle}>
               {options.map(option => (
                 <OptionCard
                   key={option.id}
@@ -183,7 +186,7 @@ export default function QuizSlide({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
-            style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+            style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
           >
             <motion.h2
               layout
@@ -197,14 +200,7 @@ export default function QuizSlide({
               {revealMessage}
             </motion.h2>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, 1fr)',
-                gridAutoRows: '1fr',
-                gap: '1rem'
-              }}
-            >
+            <div style={optionGridStyle}>
               {options.map(option => (
                 <OptionCard
                   key={option.id}
@@ -259,21 +255,23 @@ function OptionCard({
       whileHover={!isDisabled ? { y: -6, scale: 1.02 } : undefined}
       whileTap={!isDisabled ? { scale: 0.98 } : undefined}
       style={{
-        border: `2px solid ${borderColor}`,
+        border: `1.5px solid ${borderColor}`,
         boxShadow: glow,
-        borderRadius: '1.25rem',
-        background: 'rgba(0,0,0,0.25)',
+        borderRadius: '1rem',
+        background: 'rgba(0,0,0,0.2)',
         aspectRatio: '1 / 1', // ✅ KEY FIX
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: option.content.kind === 'text' ? '1rem' : '0',
+        padding: option.content.kind === 'text' ? '0.65rem' : '0',
         overflow: 'hidden',
         cursor: isDisabled ? 'default' : 'pointer'
       }}
     >
       {option.content.kind === 'text' ? (
-        <span style={{ fontWeight: 600, lineHeight: 1.3 }}>{option.content.value}</span>
+        <span style={{ fontWeight: 600, lineHeight: 1.3, fontSize: '0.95rem' }}>
+          {option.content.value}
+        </span>
       ) : (
         <img
           src={option.content.src}
