@@ -311,65 +311,52 @@ function App() {
     {
       id: 9,
       bgColor: '#2a0b39ff',
-      introTexts: ['جاهزين؟', 'جولة كويز دلع!'],
+      introTexts: ['كويز على السريع'],
       content: (
         <QuizSlide
-          question="اي لقب دلع استخدمناه اكتر خلال السنة؟"
+          question="ايه اكتر دلع بحبه غير يويو طبعا🤔"
           options={sweetTalkQuizOptions}
           accentColor="#5cffb6"
-          revealMessage="The real MVP of our sweet talk was..."
+          revealMessage="روحي طبعا ده عامل ستار لفويس بتقوليها فيه"
         />
       )
     },
     {
       id: 10,
       bgColor: '#1b1230',
-      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      introTexts: ["اكتر صورة بحبها🤔"],
       content: (
         <QuizSlide
-          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          question="اكتر بوست بحبه🤔"
           options={memoryGuessQuizOptions}
           accentColor="#ff8ddf"
-          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+          revealMessage="قمر في كله كده كده"
         />
       )
     },
     {
       id: 11,
       bgColor: '#1b1230',
-      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      introTexts: ['هموتك لو معرفتيهاش ديه', 'ايه باسورد الموبايل بتاعي🤔'],
       content: (
         <QuizSlide
-          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          question="ايه باسورد الموبايل بتاعي🤔"
           options={memoryGuessQuizOptions}
           accentColor="#ff8ddf"
-          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+          revealMessage="مغيره عشانككك بس"
         />
       )
     },
     {
       id: 12,
       bgColor: '#1b1230',
-      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
+      introTexts: ["طبعا الجايه ديه معروفة مش محتاج اسئل"],
       content: (
         <QuizSlide
-          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
+          question="مين كسب في الكلاي ديت🤔"
           options={memoryGuessQuizOptions}
           accentColor="#ff8ddf"
-          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
-        />
-      )
-    },
-    {
-      id: 13,
-      bgColor: '#1b1230',
-      introTexts: ['خمنوا الصورة المفضلة', 'ركزوا في التفاصيل 👀'],
-      content: (
-        <QuizSlide
-          question="اي صورة كانت اكتر لقطة ضحك سريعة؟"
-          options={memoryGuessQuizOptions}
-          accentColor="#ff8ddf"
-          revealMessage="لقطة الغروب كانت اجمد لقطة السنة!"
+          revealMessage="عشان يومي يعدي بس"
         />
       )
     },
@@ -415,7 +402,7 @@ function App() {
     {
       id: 15,
       bgColor: '#7d114f',
-      introTexts: ['مطر قلوب', 'رسالة عشوائية من القلب'],
+      introTexts: ['This year was amazing',"filled with sad and happy moments","Bas keda keda","what made these moments special","Was YOU🫵❤️"],
       content: (
         <div
           className="slide-container"
@@ -426,17 +413,8 @@ function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Random love note incoming 💌
+            كل سنه و احنا مع بعض دايما و عقبال العمر كله و انت جمبي و جنجونتي انا بس❤️
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            style={{ maxWidth: '480px', marginTop: '1rem', lineHeight: 1.5 }}
-          >
-            مفيش سبب محدد، بس حبيت افكرك انك اجمد حاجة حصلت ليا السنة دي،
-            وكل مرة بشوف ضحكتك الدنيا فعلاً بتروق.
-          </motion.p>
           <div className="heart-rain">
             {floatingHearts.map(heart => (
               <motion.span
