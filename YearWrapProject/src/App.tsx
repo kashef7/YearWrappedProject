@@ -6,459 +6,188 @@ import '../public/css/App.css';
 
 function App() {
   const sweetTalkQuizOptions: QuizOption[] = [
-    { id: 'soul', content: { kind: 'text', value: 'يا روحي' }, isCorrect: true },
-    { id: 'heart', content: { kind: 'text', value: 'يا قلبي' }, isCorrect: false },
-    { id: 'life', content: { kind: 'text', value: 'يا حياتي' }, isCorrect: false },
-    { id: 'love', content: { kind: 'text', value: 'حبي' }, isCorrect: false }
+    { id: 'soul', content: { kind: 'image', src: '/imgs/rohy.jpeg', alt: 'memory' }, isCorrect: true },
+    { id: 'heart', content: { kind: 'image', src: '/imgs/heart.jpeg', alt: 'memory' }, isCorrect: false },
+    { id: 'life', content: { kind: 'image', src: '/imgs/hyaty.jpeg', alt: 'memory' }, isCorrect: false },
+    { id: 'love', content: { kind: 'image', src: '/imgs/habiby.jpeg', alt: 'memory' }, isCorrect: false }
+  ];
+
+  const clayDateTalkQuizOptions: QuizOption[] = [
+    { id: 'soul', content: { kind: 'image', src: '/imgs/meClayDate.jpeg', alt: 'memory' }, isCorrect: false },
+    { id: 'heart', content: { kind: 'image', src: '/imgs/herClayDate.jpeg', alt: 'memory' }, isCorrect: true }
+  ];
+
+  const passwordQuizOptions: QuizOption[] = [
+    { id: 'soul', content: { kind: 'text', value: '147085' }, isCorrect: false },
+    { id: 'heart', content: { kind: 'text', value: '260605' }, isCorrect: false },
+    { id: 'life', content: { kind: 'text', value: '193168' }, isCorrect: false },
+    { id: 'love', content: { kind: 'text', value: '168193' }, isCorrect: true }
   ];
 
   const memoryGuessQuizOptions: QuizOption[] = [
-    {
-      id: 'concert-glow',
-      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Concert lights memory' },
-      isCorrect: false
-    },
-    {
-      id: 'sunset-giggles',
-      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Sunset giggles' },
-      isCorrect: true
-    },
-    {
-      id: 'coffee-date',
-      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Coffee date selfie' },
-      isCorrect: false
-    },
-    {
-      id: 'grad-steps',
-      content: { kind: 'image', src: '/imgs/IMG_5666.jpeg', alt: 'Graduation steps pose' },
-      isCorrect: false
-    }
+    { id: 'concert', content: { kind: 'image', src: '/imgs/post1.jpeg', alt: 'memory' }, isCorrect: false },
+    { id: 'fav', content: { kind: 'image', src: '/imgs/favPost.jpeg', alt: 'memory' }, isCorrect: true },
+    { id: 'coffee', content: { kind: 'image', src: '/imgs/post2.jpeg', alt: 'memory' }, isCorrect: false },
+    { id: 'grad', content: { kind: 'image', src: '/imgs/post3.jpeg', alt: 'memory' }, isCorrect: false }
   ];
 
-  const floatingMemories = [
-    { id: 'memory-one', src: '/imgs/IMG_5666.jpeg', x: -180, y: -150, size: 140 },
-    { id: 'memory-two', src: '/imgs/IMG_5666.jpeg', x: 110, y: -90 },
-    { id: 'memory-three', src: '/imgs/IMG_5666.jpeg', x: -20, y: 90, size: 110 },
-    { id: 'memory-four', src: '/imgs/IMG_5666.jpeg', x: 190, y: 40, size: 95 },
-    { id: 'memory-five', src: '/imgs/IMG_5666.jpeg', x: -200, y: 80 }
+  const floatingLove = [
+    { id: '1', src: '/imgs/love1.jpeg', x: -220, y: -160, size: 140 },
+    { id: '2', src: '/imgs/love2.jpeg', x: -40, y: -130, size: 120 },
+    { id: '3', src: '/imgs/love3.jpeg', x: 150, y: -110, size: 110 },
+    { id: '4', src: '/imgs/love4.jpeg', x: 220, y: 40, size: 95 },
+    { id: '5', src: '/imgs/love5.jpeg', x: -220, y: 40, size: 110 },
+    { id: '6', src: '/imgs/love3.jpeg', x: 70, y: 160, size: 105 },
+    { id: '7', src: '/imgs/love2.jpeg', x: -80, y: 180, size: 115 }
   ];
 
-  const floatingHearts = Array.from({ length: 14 }, (_, index) => ({
-    id: `heart-${index}`,
-    left: (index * 7 + 5) % 100,
-    delay: index * 0.35,
-    duration: 4 + (index % 4) * 0.6,
-    size: 1 + (index % 5) * 0.2
+  const floatingHearts = Array.from({ length: 14 }, (_, i) => ({
+    id: `h-${i}`,
+    left: (i * 7) % 100,
+    delay: i * 0.3,
+    duration: 4 + (i % 4),
+    size: 1 + (i % 5) * 0.2
   }));
 
   const slides: SlideData[] = [
     {
       id: 1,
-      bgColor: '#b74068ff',
-      introTexts: ['Get ready...', 'Here we go🤩!'],
+      bgColor: 'linear-gradient(135deg, #fff5f7 0%, #ffd6e8 60%, #f3e8ff 100%)',
+      introTexts: ['Get ready...', 'Here we go 🤍'],
       content: (
         <div className="slide-container">
-          <motion.h1
-            initial={{ y: -50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            Welcome to Youssef and Jana's Year wrap
+          <motion.h1 initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+            Welcome to Youssef & Jana
           </motion.h1>
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.5, type: 'spring' }}
-            style={{ fontSize: '5rem', marginTop: '20px' }}
-          >
-            <img 
-              src='/imgs/IMG_5666.jpeg' 
-              style={{ 
-                width: '200px', 
-                height: '300px', 
-                objectFit: 'cover',
-                borderRadius: '8px'
-              }}
-            />
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }} 
-            transition={{ delay: 0.8 }}
-            style={{ marginTop: '20px' }}
-          >
-            Tap right to continue and left to go back
-          </motion.p>
+          <img src="/imgs/Ilovemygf.jpeg" style={{ width: 200, height: 300, borderRadius: 10 }} />
         </div>
       )
     },
-    
     {
       id: 2,
-      bgColor: '#0099FF',
-      introTexts: ['This year was amazing...', 'So many moments!'],
-      content: (<div className="slide-container">
-          <motion.h2
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-            Lets begin with some stats🤓
-          </motion.h2>
-        </div>
-      )
+      bgColor: 'linear-gradient(135deg, #fff0f3 0%, #ffc1d9 60%, #eadcff 100%)',
+      introTexts: ['This year...', 'was special'],
+      content: <h2>Lets start 🤍</h2>
     },
     {
       id: 3,
-      bgColor: '#1c5a16ff',
-      introTexts: ['ٌقولتيلي بحبك'],
+      bgColor: 'linear-gradient(135deg, #fff7fa 0%, #ffcade 60%, #e9ddff 100%)',
+      introTexts: ['قولتيلي بحبك'],
       content: (
-        <div className="slide-container">
-          <motion.h1
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-          🥰٥٠ مرة
-          </motion.h1>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            {floatingMemories.map(memory => (
-              <FloatingMemory key={memory.id} {...memory} />
-            ))}
-          </div>
+        <div>
+          <h1>❤️ ٣٥ مرة</h1>
+          {floatingLove.map(m => <FloatingMemory key={m.id} {...m} />)}
         </div>
       )
     },
     {
       id: 4,
-      bgColor: '#1c5a16ff',
-      introTexts: ['ٌوحشتنيي'],
-      content: (
-        <div className="slide-container">
-          <motion.h1
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-          ١٠ مرات❤️
-ياريت نشتغل على نفسنا السنا الجاية🫵🏼
-          </motion.h1>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            {floatingMemories.map(memory => (
-              <FloatingMemory key={memory.id} {...memory} />
-            ))}
-          </div>
-        </div>
-      )
+      bgColor: 'linear-gradient(135deg, #fff4f8 0%, #f6c1dd 60%, #e3d4ff 100%)',
+      introTexts: ['وحشتيني'],
+      content: <h1>❤️ ١٠ مرات</h1>
     },
     {
       id: 5,
-      bgColor: '#74083eff',
+      bgColor: 'linear-gradient(135deg, #fff8fb 0%, #ffd1e6 60%, #ead9ff 100%)',
       introTexts: ['خرجنا سوا'],
-      content: (
-        <div className="slide-container">
-          <motion.h1
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-          😱١٢ مرة بحالهم
-          </motion.h1>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            {floatingMemories.map(memory => (
-              <FloatingMemory key={memory.id} {...memory} />
-            ))}
-          </div>
-        </div>
-      )
+      content: <h1>😱 ١٢ مرة</h1>
     },
     {
       id: 6,
-      bgColor: '#74083eff',
-      introTexts: ['بس من ال 12 دول كان فيه خمسة هما السبيشال',],
-      content: (
-        <div className="slide-container">
-          <motion.h2
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-            أحلى خمس خروجات
-          </motion.h2>
-          <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
-            {[
-              { text: 'Graduation', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'Travel', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'}
-            ].map((item, i) => (
-              <motion.li
-                key={item.text}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 + i * 0.2 }}
-                style={{ 
-                  fontSize: '1.5rem', 
-                  margin: '20px 0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '15px'
-                }}
-              >
-                <span style={{ fontWeight: 'bold', minWidth: '30px' }}>{i + 1})</span>
-                <img 
-                  src={item.image} 
-                  alt={item.text}
-                  style={{ 
-                    width: '100px', 
-                    height: '100px', 
-                    objectFit: 'cover',
-                    borderRadius: '8px'
-                  }} 
-                />
-                <span>{item.text}</span>
-              </motion.li>
-            ))}
-          </motion.ul>
-        </div>
-      )
+      bgColor: 'linear-gradient(135deg, #fff6fa 0%, #ffcce0 60%, #f0e6ff 100%)',
+      introTexts: ['احلى خمس خروجات'],
+      content: <h2>Moments 🤍</h2>
     },
     {
       id: 7,
-      bgColor: '#74083eff',
-      introTexts: ['اتصورنا كتييييير مع بعض',"اتصورنا"],
-      content: (
-        <div
-          className="slide-container"
-          style={{
-            position: 'relative',
-            width: '100%',
-            height: '100%',
-            padding: '2rem',
-            overflow: 'hidden'
-          }}
-        >
-          <motion.h1
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.7 }}
-          >
-          📸١٠٩ صورة
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            style={{ marginTop: '1rem', color: 'rgba(255,255,255,0.85)' }}
-          >
-          
-          </motion.p>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            {floatingMemories.map(memory => (
-              <FloatingMemory key={memory.id} {...memory} />
-            ))}
-          </div>
-        </div>
-      )
+      bgColor: 'linear-gradient(135deg, #fff2f6 0%, #ffbcd4 60%, #e6dbff 100%)',
+      introTexts: ['اتصورنا كتير'],
+      content: <h1>📸 ١٠٩ صورة</h1>
     },
     {
       id: 8,
-      bgColor: '#74083eff',
-      introTexts: ['بس طبعا كان في صور هي الفيفوريت🤩',],
-      content: (
-        <div className="slide-container">
-          <motion.h2
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-            أحلى خمس صور
-          </motion.h2>
-          <motion.ul style={{ listStyle: 'none', padding: 0, marginTop: '20px' }}>
-            {[
-              { text: 'Graduation', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'Travel', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'}
-            ].map((item, i) => (
-              <motion.li
-                key={item.text}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 + i * 0.2 }}
-                style={{ 
-                  fontSize: '1.5rem', 
-                  margin: '20px 0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '15px'
-                }}
-              >
-                <span style={{ fontWeight: 'bold', minWidth: '30px' }}>{i + 1})</span>
-                <img 
-                  src={item.image} 
-                  alt={item.text}
-                  style={{ 
-                    width: '100px', 
-                    height: '100px', 
-                    objectFit: 'cover',
-                    borderRadius: '8px'
-                  }} 
-                />
-                <span>{item.text}</span>
-              </motion.li>
-            ))}
-          </motion.ul>
-        </div>
-      )
+      bgColor: 'linear-gradient(135deg, #fff9fc 0%, #ffd6ea 60%, #efe4ff 100%)',
+      introTexts: ['صورنا الفيفوريت'],
+      content: <h2>Top Photos 🤍</h2>
     },
     {
       id: 9,
-      bgColor: '#2a0b39ff',
-      introTexts: ['كويز على السريع'],
+      bgColor: 'linear-gradient(135deg, #fff1f5 0%, #ffc2da 60%, #e8dcff 100%)',
+      introTexts: ['كويز'],
       content: (
         <QuizSlide
-          question="ايه اكتر دلع بحبه غير يويو طبعا🤔"
+          question="ايه اكتر دلع بحبه؟"
           options={sweetTalkQuizOptions}
-          accentColor="#5cffb6"
-          revealMessage="روحي طبعا ده عامل ستار لفويس بتقوليها فيه"
+          accentColor="#ff8fcf"
+          revealMessage="روحي 🤍"
         />
       )
     },
     {
       id: 10,
-      bgColor: '#1b1230',
-      introTexts: ["اكتر صورة بحبها🤔"],
+      bgColor: 'linear-gradient(135deg, #fff6f9 0%, #ffb8d2 60%, #efe2ff 100%)',
+      introTexts: ['كويز تاني'],
       content: (
         <QuizSlide
-          question="اكتر بوست بحبه🤔"
+          question="اكتر صورة بحبها؟"
           options={memoryGuessQuizOptions}
-          accentColor="#ff8ddf"
-          revealMessage="قمر في كله كده كده"
+          accentColor="#ff9adf"
+          revealMessage="قمر دايما"
         />
       )
     },
     {
       id: 11,
-      bgColor: '#1b1230',
-      introTexts: ['هموتك لو معرفتيهاش ديه', 'ايه باسورد الموبايل بتاعي🤔'],
+      bgColor: 'linear-gradient(135deg, #fff3f7 0%, #ffd0e3 60%, #f2e9ff 100%)',
+      introTexts: ['باسورد'],
       content: (
         <QuizSlide
-          question="ايه باسورد الموبايل بتاعي🤔"
-          options={memoryGuessQuizOptions}
+          question="باسورد موبايلي؟"
+          options={passwordQuizOptions}
           accentColor="#ff8ddf"
-          revealMessage="مغيره عشانككك بس"
+          revealMessage="عشانك 🤍"
         />
       )
     },
     {
       id: 12,
-      bgColor: '#1b1230',
-      introTexts: ["طبعا الجايه ديه معروفة مش محتاج اسئل"],
+      bgColor: 'linear-gradient(135deg, #fff7fb 0%, #ffc7df 60%, #eaddff 100%)',
+      introTexts: ['كلاي ديت'],
       content: (
         <QuizSlide
-          question="مين كسب في الكلاي ديت🤔"
-          options={memoryGuessQuizOptions}
+          question="مين كسب؟"
+          options={clayDateTalkQuizOptions}
           accentColor="#ff8ddf"
-          revealMessage="عشان يومي يعدي بس"
+          revealMessage="انتي 🤍"
         />
       )
     },
     {
-      id: 14,
-      bgColor: '#74083eff',
-      introTexts: ['كانت سنه طويييلة',"و فيها هايلايتس كتييير","بس التوب كانوا"],
-      content: (
-        <div className="slide-container">
-          <motion.h2
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-          >
-            This Years Top Highlights
-          </motion.h2>
-          <motion.ul style={{ marginTop: '20px', listStyle: 'none', padding: 0, textAlign: 'left' }}>
-            {[
-              { text: 'Graduation', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'Travel', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'},
-              { text: 'New Job', image: '/imgs/IMG_5666.jpeg'}
-            ].map((item, i) => (
-              <motion.li
-                key={item.text}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 + i * 0.2 }}
-                style={{ 
-                  fontSize: '2rem', 
-                  margin: '20px 0',
-                  fontWeight: 600
-                }}
-              >
-                <span style={{ marginRight: '8px' }}>{i + 1})</span>
-                {item.text}
-              </motion.li>
-            ))}
-          </motion.ul>
-        </div>
-      )
-    },
-    {
       id: 15,
-      bgColor: '#7d114f',
-      introTexts: ['This year was amazing',"filled with sad and happy moments","Bas keda keda","what made these moments special","Was YOU🫵❤️"],
+      bgColor: 'linear-gradient(135deg, #fff2f8 0%, #ffbdd8 60%, #e6d9ff 100%)',
+      introTexts: ['The best part'],
       content: (
-        <div
-          className="slide-container"
-          style={{ position: 'relative', overflow: 'hidden', height: '100%', paddingBottom: '4rem' }}
-        >
-          <motion.h2
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            كل سنه و احنا مع بعض دايما و عقبال العمر كله و انت جمبي و جنجونتي انا بس❤️
-          </motion.h2>
-          <div className="heart-rain">
-            {floatingHearts.map(heart => (
-              <motion.span
-                key={heart.id}
-                className="floating-heart"
-                initial={{ y: '-10%', opacity: 0, scale: 0.8 }}
-                animate={{ y: '200%', opacity: [0, 1, 1, 0], scale: [0.8, 1.1, 0.9] }}
-                transition={{
-                  duration: heart.duration,
-                  delay: heart.delay,
-                  repeat: Infinity,
-                  ease: 'easeInOut'
-                }}
-                style={{
-                  left: `${heart.left}%`,
-                  fontSize: `${heart.size}rem`
-                }}
-              >
-                ❤️
-              </motion.span>
-            ))}
-          </div>
+        <div>
+          <h2>Was YOU ❤️</h2>
+          {floatingHearts.map(h => (
+            <motion.span key={h.id} style={{ left: `${h.left}%`, fontSize: `${h.size}rem` }}>❤️</motion.span>
+          ))}
         </div>
       )
     },
     {
       id: 16,
-      bgColor: '#FFAA00',
+      bgColor: 'linear-gradient(135deg, #fff5fa 0%, #ffdbe9 60%, #f1e7ff 100%)',
       content: (
-        <div className="slide-container">
-          <motion.h1
-            animate={{ rotate: [0, 10, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          >
-            Thank You!
-          </motion.h1>
+        <div>
+          <h1>Thank You 🤍</h1>
+          <img src="/imgs/byebyegif.gif" style={{ width: 220, borderRadius: 12 }} />
         </div>
       )
     }
   ];
 
-  return (
-    <Slides slides={slides} />
-  );
+  return <Slides slides={slides} />;
 }
 
-export default App
+export default App;

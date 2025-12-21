@@ -114,7 +114,7 @@ export default function Slides({ slides }: SlidesProps) {
           width: '100%',
           maxWidth: '450px', 
           height: '100%', 
-          backgroundColor: currentSlide?.bgColor || '#000',
+          background: currentSlide?.bgColor || '#000',
           position: 'relative',
           overflow: 'hidden',
           transition: 'background-color 0.5s ease',
