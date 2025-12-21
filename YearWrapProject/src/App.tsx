@@ -27,22 +27,22 @@ function App() {
   const memoryGuessQuizOptions: QuizOption[] = [
     {
       id: 'concert-glow',
-      content: { kind: 'image', src: '../public/imgs/post1.jpeg', alt: 'Concert lights memory' },
+      content: { kind: 'image', src: '/imgs/post1.jpeg', alt: 'Concert lights memory' },
       isCorrect: false
     },
     {
       id: 'sunset-giggles',
-      content: { kind: 'image', src: '../public/imgs/favPost.jpeg', alt: 'Sunset giggles' },
+      content: { kind: 'image', src: '/imgs/favPost.jpeg', alt: 'Sunset giggles' },
       isCorrect: true
     },
     {
       id: 'coffee-date',
-      content: { kind: 'image', src: '../public/imgs/post2.jpeg', alt: 'Coffee date selfie' },
+      content: { kind: 'image', src: '/imgs/post2.jpeg', alt: 'Coffee date selfie' },
       isCorrect: false
     },
     {
       id: 'grad-steps',
-      content: { kind: 'image', src: '../public/imgs/post3.jpeg', alt: 'Graduation steps pose' },
+      content: { kind: 'image', src: '/imgs/post3.jpeg', alt: 'Graduation steps pose' },
       isCorrect: false
     }
   ];
